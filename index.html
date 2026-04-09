@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Кинокомпания — Официальный сайт</title>
+  <!-- Google Fonts: современный гротеск Inter -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap"
+    rel="stylesheet">
+  <!-- Swiper JS (слайдер) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #000000;
+      font-family: 'Inter', sans-serif;
+      color: #ffffff;
+      line-height: 1.4;
+      overflow-x: hidden;
+    }
+
+    /* плавный скролл */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* общие контейнеры */
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    /* типографика */
+    h1,
+    h2,
+    h3 {
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    h2 {
+      font-size: 56px;
+      margin-bottom: 48px;
+      border-left: 4px solid #00b4ff;
+      padding-left: 24px;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 20px;
+      }
+
+      h2 {
+        font-size: 36px;
+        margin-bottom: 32px;
+        padding-left: 16px;
+      }
+    }
+
+    /* ----- header ----- */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(12px);
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      transition: 0.3s;
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .logo h1 {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .logo p {
+      font-size: 12px;
+      color: #aaa;
+      letter-spacing: 1px;
+    }
+
+    .nav-menu {
+      display: flex;
+      gap: 32px;
+    }
+
+    .nav-menu a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 15px;
+      transition: 0.2s;
+    }
+
+    .nav-menu a:hover {
+      color: #00b4ff;
+    }
+
+    .burger {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .burger span {
+      width: 28px;
+      height: 2px;
+      background: white;
+      transition: 0.3s;
+    }
+
+    @media (max-width: 800px) {
+      .nav-menu {
+        position: fixed;
+        top: 70px;
+        right: -100%;
+        background: #0a0a0a;
+        flex-direction: column;
+        width: 70%;
+        height: 100vh;
+        padding: 40px;
+        gap: 30px;
+        transition: 0.3s;
+        border-left: 1px solid #222;
+      }
+
+      .nav-menu.active {
+        right: 0;
+      }
+
+      .burger {
+        display: flex;
+      }
+
+      .header-inner {
+        padding: 16px 20px;
+      }
+    }
+
+    /* ----- слайдер (первый экран) ----- */
+    .hero-slider {
+      margin-top: 80px;
+      height: 90vh;
+      width: 100%;
+    }
+
+    .swiper-slide {
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-start;
+      padding: 80px;
+      position: relative;
+    }
+
+    .swiper-slide::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(0deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.2) 100%);
+    }
+
+    .slide-content {
+      position: relative;
+      z-index: 2;
+      max-width: 700px;
+    }
+
+    .slide-content h2 {
+      font-size: 72px;
+      border-left: none;
+      padding-left: 0;
+      margin-bottom: 20px;
+      color: white;
+    }
+
+    .slide-content p {
+      font-size: 20px;
+      opacity: 0.9;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #00b4ff;
+      color: #000;
+      padding: 14px 32px;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 40px;
+      transition: 0.2s;
+      font-size: 16px;
+    }
+
+    .btn:hover {
+      background: white;
+      transform: scale(1.02);
+    }
+
+    @media (max-width: 768px) {
+      .hero-slider {
+        height: 70vh;
+      }
+
+      .swiper-slide {
+        padding: 30px;
+      }
+
+      .slide-content h2 {
+        font-size: 40px;
+      }
+
+      .slide-content p {
+        font-size: 16px;
+      }
+    }
+
+    /* секции общие */
+    section {
+      padding: 100px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    /* о киностудии */
+    .about-grid {
+      display: flex;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .about-text {
+      flex: 1;
+    }
+
+    .about-text h3 {
+      font-size: 32px;
+      margin-bottom: 24px;
+    }
+
+    .about-text p {
+      font-size: 18px;
+      line-height: 1.5;
+      color: #ccc;
+      margin-bottom: 24px;
+    }
+
+    .about-stats {
+      display: flex;
+      gap: 40px;
+      margin-top: 32px;
+    }
+
+    .stat span {
+      font-size: 42px;
+      font-weight: 800;
+      color: #00b4ff;
+    }
+
+    .about-img {
+      flex: 1;
+      height: 400px;
+      background: url(./img/greenscreen.jpg) center/cover;
+      border-radius: 24px;
+      filter: grayscale(0.2);
+    }
+
+    @media (max-width: 900px) {
+      .about-grid {
+        flex-direction: column;
+      }
+
+      .about-img {
+        width: 100%;
+        height: 280px;
+      }
+    }
+
+    /* фильмы (проекты) карточки */
+    .films-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 32px;
+    }
+
+    .film-card {
+      background: #111;
+      border-radius: 20px;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s;
+      cursor: pointer;
+    }
+
+    .film-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 30px -12px rgba(0, 180, 255, 0.2);
+    }
+
+    .film-img {
+      height: 260px;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .film-card h3 {
+      font-size: 24px;
+      padding: 20px 20px 8px;
+    }
+
+    .film-card p {
+      padding: 0 20px 20px;
+      color: #aaa;
+    }
+
+    /* новости */
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmin(300px, 1fr));
+      gap: 30px;
+    }
+
+    .news-item {
+      background: #0a0a0a;
+      padding: 28px;
+      border-radius: 20px;
+      transition: 0.2s;
+      border: 1px solid #1f1f1f;
+    }
+
+    .news-item:hover {
+      border-color: #00b4ff;
+      background: #111;
+    }
+
+    .news-date {
+      color: #00b4ff;
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+
+    .news-item h3 {
+      font-size: 22px;
+      margin-bottom: 12px;
+    }
+
+    /* галерея */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .gallery-item {
+      aspect-ratio: 4 / 3;
+      background-size: cover;
+      background-position: center;
+      border-radius: 12px;
+      transition: 0.3s;
+      filter: grayscale(0.6);
+    }
+
+    .gallery-item:hover {
+      filter: grayscale(0);
+      transform: scale(1.02);
+    }
+
+    @media (max-width: 800px) {
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* контакты */
+    .contacts-block {
+      display: flex;
+      justify-content: space-between;
+      gap: 50px;
+      flex-wrap: wrap;
+    }
+
+    .contacts-info p {
+      margin: 20px 0;
+      font-size: 18px;
+    }
+
+    .socials a {
+      color: white;
+      margin-right: 24px;
+      text-decoration: none;
+      font-weight: 500;
+      border-bottom: 1px solid #333;
+    }
+
+    .socials a:hover {
+      color: #00b4ff;
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px;
+      color: #555;
+      font-size: 14px;
+    }
+
+    /* анимация появления */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.7s cubic-bezier(0.2, 0.9, 0.4, 1.1), transform 0.7s ease;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="logo">
+        <h1>KINO<strong style="color:#00b4ff">CORE</strong></h1>
+        <p>FILM STUDIO</p>
+      </div>
+      <div class="burger" id="burgerBtn">
+        <span></span><span></span><span></span>
+      </div>
+      <div class="nav-menu" id="navMenu">
+        <a href="#about">О студии</a>
+        <a href="#films">Фильмы</a>
+        <a href="#news">Новости</a>
+        <a href="#gallery">Галерея</a>
+        <a href="#contacts">Контакты</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Слайдер hero -->
+  <div class="hero-slider swiper" id="heroSwiper">
+    <div class="swiper-wrapper">
+      <div class="swiper-slide"
+        style="background-image: url(./img/1.jpg)">
+        <div class="slide-content">
+          <h2>Новый сезон</h2>
+          <p>Громкие премьеры, авторское кино и визуальный эпицентр эмоций.</p>
+          <a href="#films" class="btn">Смотреть проекты</a>
+        </div>
+      </div>
+      <div class="swiper-slide"
+        style="background-image: url(./img/3.jpg)">
+        <div class="slide-content">
+          <h2>Истории, которые меняют мир</h2>
+          <p>Кинокомпания с 15-летним стажем и десятками наград.</p>
+          <a href="#about" class="btn">О нас</a>
+        </div>
+      </div>
+      <div class="swiper-slide"
+        style="background-image: url(./img/2.jpg)">
+        <div class="slide-content">
+          <h2>Крупные формы</h2>
+          <p>Драма, триллер, фантастика — мы создаём кино мирового уровня.</p>
+          <a href="#gallery" class="btn">Галерея</a>
+        </div>
+      </div>
+    </div>
+    <div class="swiper-pagination"></div>
+  </div>
+
+  <main>
+    <section id="about">
+      <div class="container">
+        <h2>О киностудии</h2>
+        <div class="about-grid fade-up">
+          <div class="about-text">
+            <h3>Кинокомпания №1 в независимом продакшне</h3>
+            <p>Мы объединяем режиссёров, сценаристов и визионеров. За 12 лет выпустили 24 полных метра, 8 сериалов и
+              получили более 40 международных наград.</p>
+            <p>Чёрный экран — наш холст. Минимализм, сила кадра и честная история.</p>
+            <div class="about-stats">
+              <div class="stat"><span>24</span><br>фильма</div>
+              <div class="stat"><span>120+</span><br>наград</div>
+              <div class="stat"><span>15M</span><br>зрителей</div>
+            </div>
+          </div>
+          <div class="about-img"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="films">
+      <div class="container">
+        <h2>О фильмах</h2>
+        <div class="films-grid fade-up">
+          <div class="film-card">
+            <div class="film-img"
+              style="background-image: url(./img/11.jpg)">
+            </div>
+            <h3>Эхо города</h3>
+            <p>Драма / 2025 — Официальный отбор в Каннах.</p>
+          </div>
+          <div class="film-card">
+            <div class="film-img"
+              style="background-image: url(./img/12.jpg)">
+            </div>
+            <h3>Грань реальности</h3>
+            <p>Фантастика / 2024 — кассовый хит 1 млн зрителей.</p>
+          </div>
+          <div class="film-card">
+            <div class="film-img"
+              style="background-image: url(./img/13.jpg)">
+            </div>
+            <h3>Снег в июле</h3>
+            <p>Мелодрама / 2023 — приз зрительских симпатий.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="news">
+      <div class="container">
+        <h2>Новости</h2>
+        <div class="news-grid fade-up">
+          <div class="news-item">
+            <div class="news-date">12 апреля 2026</div>
+            <h3>Старт съёмок нового триллера «Тень»</h3>
+            <p>Режиссёр Анна Морозова приступает к работе над проектом.</p>
+          </div>
+          <div class="news-item">
+            <div class="news-date">5 апреля 2026</div>
+            <h3>Награда за лучший сценарий на кинофестивале в Токио</h3>
+            <p>Фильм «Эхо города» получает Гран-при.</p>
+          </div>
+          <div class="news-item">
+            <div class="news-date">28 марта 2026</div>
+            <h3>Открытый кастинг для нового проекта</h3>
+            <p>Приглашаем актёров и актрис на главные роли.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="container">
+        <h2>Галерея</h2>
+        <div class="gallery-grid fade-up">
+          <div class="gallery-item"
+            style="background-image: url(./img/21.jpg)">
+          </div>
+          <div class="gallery-item"
+            style="background-image: url(./img/22.jpg)">
+          </div>
+          <div class="gallery-item"
+            style="background-image: url(./img/23.jpg)">
+          </div>
+          <div class="gallery-item"
+            style="background-image: url(./img/24.jpg)">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacts">
+      <div class="container">
+        <h2>Контакты</h2>
+        <div class="contacts-block fade-up">
+          <div class="contacts-info">
+            <p>📍 Москва, ул. Киностудийная, 12</p>
+            <p>📞 +7 (495) 123-45-67</p>
+            <p>✉️ hello@kinocore.film</p>
+            <div class="socials">
+              <a href="#">Instagram</a>
+              <a href="#">Telegram</a>
+              <a href="#">VK</a>
+            </div>
+          </div>
+          <div style="flex:1; background:#0a0a0a; border-radius: 20px; padding: 20px; text-align: center; color: #aaa;">
+            Карта / форма связи — по запросу</div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <p>© 2026 KINOCORE — студия сильного кино</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script>
+    // слайдер
+    const swiper = new Swiper('#heroSwiper', {
+      loop: true,
+      autoplay: { delay: 5000, disableOnInteraction: false },
+      pagination: { el: '.swiper-pagination', clickable: true },
+      effect: 'fade',
+      fadeEffect: { crossFade: true }
+    });
+
+    // бургер-меню
+    const burger = document.getElementById('burgerBtn');
+    const navMenu = document.getElementById('navMenu');
+    burger.addEventListener('click', () => {
+      navMenu.classList.toggle('active');
+      burger.classList.toggle('active');
+    });
+    document.querySelectorAll('.nav-menu a').forEach(link => {
+      link.addEventListener('click', () => {
+        navMenu.classList.remove('active');
+      });
+    });
+
+    // анимация появления при скролле
+    const fadeElements = document.querySelectorAll('.fade-up');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.15 });
+    fadeElements.forEach(el => observer.observe(el));
+
+    // добавим небольшую задержку для карточек
+    document.querySelectorAll('.films-grid, .news-grid, .gallery-grid').forEach(grid => {
+      const children = Array.from(grid.children);
+      children.forEach((child, idx) => {
+        child.classList.add('fade-up');
+        observer.observe(child);
+      });
+    });
+  </script>
+</body>
+
+</html>
